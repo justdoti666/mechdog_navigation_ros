@@ -1,0 +1,15 @@
+[Unit]
+Description=mechdog safety_node (consumer of /mechdog/depth/image_raw)
+After=network.target depth_bridge.service
+Wants=depth_bridge.service
+
+[Service]
+Type=simple
+ExecStart=/home/sunrise/mdw_ws/start_safety.sh
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

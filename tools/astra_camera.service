@@ -1,0 +1,14 @@
+[Unit]
+Description=Astra Pro camera (astra_camera, ROS_DOMAIN_ID=42)
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/home/chj/start_camera.sh
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

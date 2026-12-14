@@ -1,0 +1,15 @@
+[Unit]
+Description=Pi depth sender -> S100 192.168.50.2:9100 (TCP)
+After=network-online.target astra_camera.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/home/chj/start_sender.sh
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target
